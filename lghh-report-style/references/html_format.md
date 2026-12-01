@@ -17,7 +17,7 @@ PPT 양식을 웹 페이지로 옮긴 규격이다. 로컬 HTML 보고서, 메�
   --line: #BFBFBF;     /* 표 테두리 */
   --grid: #E0E0E0;     /* 차트 격자, 이미지 테두리 */
   --bg: #FFFFFF;
-  font-family: 'LG EI Text TTF', 'LG EI Text', 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', sans-serif;
+  font-family: 'NanumSquare Neo Regular', 'NanumSquare Neo', 'NanumSquareNeo', 'Apple SD Gothic Neo', sans-serif; /* 굵은 글자는 'NanumSquare Neo ExtraBold' 또는 font-weight 800 */
 }
 ```
 

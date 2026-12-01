@@ -1,6 +1,6 @@
 ---
 name: lghh-report-style
-description: "회사 보고용 자료(LG생활건강 R&I)를 만들거나 고칠 때 기본으로 적용하는 문체·양식 규칙. PPT(.pptx)·장표·덱·슬라이드, HTML 보고서·요약 페이지·대시보드·아티팩트, 1쪽 요약, 보고서 원고, 보고 메일 본문처럼 회사에 제출·공유하는 자료라면 사용자가 양식을 말하지 않아도 사용한다. '보고서', '리포트', 'PPT', '장표', '보고용', '프리뷰 리포트', '동향 리포트', '정리해서 공유', 'HTML로 정리' 같은 요청이 나오면 쓴다. 회사용 PPT는 이 스킬의 C-Beauty 리포트 양식이 기본이며, 사용자가 '전략장표'·'컨설팅 스타일'·strategy-pptx를 명시할 때만 strategy-pptx-for-lghh 엔진을 쓰고 그때도 문체는 이 스킬을 따른다. 드라이한 보고서체('~임/~함' 개조식, 비유·도치·과장 금지), 대상과 항목만 쓰는 구조형 제목('회사명 제품명: 제품 유형'), 압축된 분량, 자사 실행과제·현장 방문용 페이지 기본 제외, 사내 중국 리포트 기반의 고밀도 리포트형 PPT 양식(16:9, LG EI Text, 레드 A50034·베이지·골드, 쪽마다 핵심 문장 띠 아래 표·수치 카드·판정 칩·단계 머리글 등 블록 3~6개와 시사점·자료 표기)을 고정한다. 쪽 내용을 JSON으로 쓰면 PPT를 만드는 생성기(report_deck.js), 쪽 패턴 10종, 렌더링 점검 스크립트(맥 LibreOffice, 윈도우 PowerPoint)를 포함한다."
+description: "회사 보고용 자료(LG생활건강 R&I)를 만들거나 고칠 때 기본으로 적용하는 문체·양식 규칙. PPT(.pptx)·장표·덱·슬라이드, HTML 보고서·요약 페이지·대시보드·아티팩트, 1쪽 요약, 보고서 원고, 보고 메일 본문처럼 회사에 제출·공유하는 자료라면 사용자가 양식을 말하지 않아도 사용한다. '보고서', '리포트', 'PPT', '장표', '보고용', '프리뷰 리포트', '동향 리포트', '정리해서 공유', 'HTML로 정리' 같은 요청이 나오면 쓴다. 회사용 PPT는 이 스킬의 C-Beauty 리포트 양식이 기본이며, 사용자가 '전략장표'·'컨설팅 스타일'·strategy-pptx를 명시할 때만 strategy-pptx-for-lghh 엔진을 쓰고 그때도 문체는 이 스킬을 따른다. 드라이한 보고서체('~임/~함' 개조식, 비유·도치·과장 금지), 대상과 항목만 쓰는 구조형 제목('회사명 제품명: 제품 유형'), 압축된 분량, 자사 실행과제·현장 방문용 페이지 기본 제외, 사내 중국 리포트 기반의 고밀도 리포트형 PPT 양식(16:9, 나눔스퀘어 네오, 레드 A50034·베이지·골드, 쪽마다 핵심 문장 띠 아래 표·수치 카드·판정 칩·단계 머리글 등 블록 3~6개와 시사점·자료 표기)을 고정한다. 쪽 내용을 JSON으로 쓰면 PPT를 만드는 생성기(report_deck.js), 쪽 패턴 10종, 렌더링 점검 스크립트(맥 LibreOffice, 윈도우 PowerPoint)를 포함한다."
 ---
 
 # 회사 보고 자료 문체·양식 (lghh-report-style)
@@ -45,7 +45,7 @@ description: "회사 보고용 자료(LG생활건강 R&I)를 만들거나 고칠
 | 요소 | 규격 |
 |---|---|
 | 캔버스 | 16:9 와이드 13.333 × 7.5 in, 흰 배경, 좌우 여백 0.45in, 본문 폭 12.43in |
-| 글꼴 | LG EI Text TTF(LG스마트체 기반 LG 브랜드 서체). 받는 PC에 없을 것 같으면 `meta.font`를 `Malgun Gothic`으로 |
+| 글꼴 | 나눔스퀘어 네오(본문 Regular, 굵은 글자 ExtraBold, 네이버 OFL). 맑은 고딕·프리텐다드는 쓰지 않음. 납품 전 `scripts/embed_fonts_win.ps1`로 글꼴을 파일에 포함. 설치·변경은 `references/ppt_format.md` 6절 |
 | 색 | 레드 `A50034`, 검정 `1A1A1A`, 회색 `5C5C5C`·`7A7A7A`, 베이지 `F4EFE6`, 골드 `C8A964`, 연분홍 `F3DCE3`, 연금색 `F1E7CF`, 표 선 `BFBFBF` |
 | 쪽 위쪽 | 섹션 태그(레드 10pt) → 제목(22pt 굵게) → 핵심 문장 띠(베이지, 12.5pt, 2줄 이내, 핵심 수치·구절은 레드 굵게) |
 | 본문 | y 1.72~6.72in에 블록 3~6개. 블록 위에 굵은 블록 제목(10.5pt). 2단이면 왼쪽 6~8.5in, 오른쪽 나머지 |
@@ -72,6 +72,7 @@ description: "회사 보고용 자료(LG생활건강 R&I)를 만들거나 고칠
    - 한국어 줄바꿈(`lang: ko-KR`)과 음수 크기 검사(파일 손상 방지)는 엔진이 자동으로 한다.
    - 쪽 하나를 자유 배치로 그려야 하면 `scripts/deck_kit.js`(헬퍼 함수 방식)를 쓴다. 예시는 `assets/example_build.js`.
 4. `python <pptx 스킬>/scripts/office/validate.py out.pptx`로 검증한다(`defusedxml`·`lxml` 필요).
+   - 받는 사람 PC에 나눔스퀘어 네오가 없을 수 있으므로 글꼴을 파일에 포함한다: `powershell -ExecutionPolicy Bypass -File scripts/embed_fonts_win.ps1 out.pptx`(윈도우 PowerPoint 필요).
 5. 렌더링해 모든 장을 본다.
    - 윈도우: `powershell -ExecutionPolicy Bypass -File scripts/qa_render_win.ps1 out.pptx qa_dir`. PowerPoint로 열어 쪽마다 PNG를 내보내고, 글상자를 넘친 글과 쪽 밖으로 나간 도형을 `qa_dir/qa.json`에 적는다. 이미 열려 있던 PowerPoint 창은 닫지 않는다.
    - 맥: `python3 scripts/qa_render.py out.pptx qa_dir`(LibreOffice). 글꼴은 `references/ppt_format.md` 6절.
@@ -80,7 +81,7 @@ description: "회사 보고용 자료(LG생활건강 R&I)를 만들거나 고칠
 ## 4. HTML 양식 요약
 
 세부 규격은 `references/html_format.md`에 있다.
-- PPT와 같은 색을 CSS 변수로 쓴다(`--red: #A50034` 등). 글꼴 순서: 'LG EI Text TTF', 'LG EI Text', 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', sans-serif.
+- PPT와 같은 색을 CSS 변수로 쓴다(`--red: #A50034` 등). 글꼴 순서: 'NanumSquare Neo Regular', 'NanumSquare Neo', 'NanumSquareNeo', 'Apple SD Gothic Neo', sans-serif(굵은 글자는 ExtraBold).
 - 페이지 구성도 PPT와 같다: 섹션 태그 → 제목 → 리드 박스 → 블록 라벨 + 표·차트·카드 → 시사점 박스 → 자료 표기.
 - 표는 검정 머리글 행, 회색 1px 테두리, 첫 열 굵게, 핵심 수치는 레드 굵게로 쓴다.
 - 애니메이션, 그라데이션, 큰 히어로 이미지, 장식용 아이콘은 쓰지 않는다. 인쇄(A4 가로)해도 깨지지 않게 만든다.

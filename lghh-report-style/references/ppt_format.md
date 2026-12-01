@@ -8,7 +8,7 @@
 |---|---|
 | 캔버스 | LAYOUT_WIDE 13.333 × 7.5 |
 | 좌우 여백 | 좌 0.45, 본문 폭 12.43(오른쪽 끝 12.88) |
-| 글꼴 | LG EI Text TTF, 테마 제목·본문 모두(deck_kit 기본값, `create(pres, { font })`로 변경 가능) |
+| 글꼴 | 나눔스퀘어 네오: 본문 `NanumSquare Neo Regular`, 굵은 글자 `NanumSquare Neo ExtraBold`(report_deck.js 기본값, `meta.font`·`meta.fontBold`로 변경) |
 | 테마 색 | dk1 `1A1A1A`, lt1 `FFFFFF`, dk2 `5C5C5C`, lt2 `F4EFE6`, accent1 `A50034`, accent2 `7A7A7A`, accent3 `C8A964`, accent4 `D4A1B5`, accent5 `E0E0E0`, accent6 `F3DCE3` |
 
 ## 2. 표지
@@ -61,22 +61,23 @@
 
 ## 6. 서체
 
-- 회사 공식 서체는 LG스마트체다. LG스마트체는 공개 배포처를 찾지 못했다(2026-11-30 확인).
-- LG의 현행 브랜드 서체 LG EI Font는 LG스마트체를 기반으로 만들어졌고, R&I 보고 PPT(2026-06)도 `LG EI Text TTF`를 쓴다. 그래서 이 서체를 기본으로 한다.
-- LG EI Text TTF는 한글 11,172자를 모두 포함한다. LG EI Headline은 한글이 없으므로 제목에도 Text를 쓴다.
-- 폰트 파일: LG 브랜드 자료(LGE Core Brand Assets의 LG EI Font) `TTF/LGEITextTTF-{Regular,Light,SemiBold,Bold}.ttf`. 이 저장소에는 넣지 않았다. 맥은 `~/Library/Fonts`에 복사하고, 윈도우는 파일을 오른쪽 클릭해 설치한다.
-- 글꼴이 없는 PC에서는 PowerPoint가 대체 글꼴로 표시해 줄바꿈 위치가 달라질 수 있다.
-- LG스마트체 파일이 있으면 `create(pres, { font: '<글꼴 이름>' })`로 바꾸고, 렌더링 점검 전에 설치한다.
+- 기본 글꼴은 **나눔스퀘어 네오**(NanumSquare Neo, 네이버, SIL OFL 1.1, 상업적 사용·문서 포함 허용)다. 2026-12-01 사용자 결정: 맑은 고딕은 밋밋하고, 프리텐다드는 AI가 만든 자료처럼 보여 쓰지 않는다.
+- 굵기마다 글꼴 이름(family)이 따로 등록돼 있다: `NanumSquare Neo Light`, `NanumSquare Neo Regular`, `NanumSquare Neo Bold`, `NanumSquare Neo ExtraBold`, `NanumSquare Neo Heavy`. 본문은 Regular, 굵은 글자(제목·강조 수치·표 머리글)는 ExtraBold를 쓴다. report_deck.js가 굵은 글자를 ExtraBold로 자동으로 바꾼다(가짜 굵게 방지, `meta.fontBold`로 변경 가능).
+- 받기: 네이버 한글 글꼴 사이트(hangeul.naver.com)의 나눔스퀘어 네오 묶음 `nanum-square-neo.zip`, 그 안의 `TTF/NanumSquareNeo-{aLt,bRg,cBd,dEb,eHv}.ttf`를 설치한다. 이 저장소에는 넣지 않았다.
+  - 윈도우: 파일을 오른쪽 클릭해 설치(사용자용 설치로 충분), 설치 뒤 PowerPoint를 다시 연다.
+  - 맥: `~/Library/Fonts`에 복사한다.
+- **받는 사람 PC에 글꼴이 없을 수 있으므로 납품 전에 글꼴을 파일에 포함한다**: `powershell -ExecutionPolicy Bypass -File scripts/embed_fonts_win.ps1 out.pptx`(PowerPoint가 쓰인 글자만 포함해 저장, 굵기당 수십 KB). 포함하지 않으면 대체 글꼴로 보여 줄바꿈이 달라진다.
+- LG 브랜드 서체(LG EI Text, LG스마트체)를 써야 하는 자료는 `meta.font`와 `meta.fontBold`로 바꾼다. LG EI Text는 공개 배포처가 없어 받는 PC에 없을 수 있으니 이때도 글꼴을 포함한다.
 
 ## 7. 렌더링 점검
 
 맥:
 
 - LibreOffice 설치: `brew install --cask libreoffice`, `brew install poppler`
-- 점검: `scripts/qa_render.py`를 쓴다. `fonts_qa.conf`로 시스템·사용자 글꼴 폴더를 읽게 해 LG EI Text로 렌더링한다. 맑은 고딕을 지정한 덱은 Apple SD Gothic Neo로 대체해 렌더링한다.
-- 실제 서체로 렌더링되는지 `pdffonts <qa_render.pdf>`로 확인한다(LGEITextTTF-Regular/Bold가 나와야 한다).
+- 점검: `scripts/qa_render.py`를 쓴다. `fonts_qa.conf`로 시스템·사용자 글꼴 폴더(`~/Library/Fonts`의 나눔스퀘어 네오 포함)를 읽게 해 렌더링한다. 맑은 고딕을 지정한 덱은 Apple SD Gothic Neo로 대체해 렌더링한다.
+- 실제 서체로 렌더링되는지 `pdffonts <qa_render.pdf>`로 확인한다(NanumSquareNeo 계열이 나와야 한다).
 - LibreOffice는 한글을 글자 단위로 줄바꿈해 "148,392" / "명"처럼 숫자와 단위가 갈릴 수 있다. 리드 문장은 문장마다 줄을 나누거나 짧게 써서 피한다.
-- 결과물은 회사 PC의 PowerPoint(Windows)에서 열리는 것을 기준으로 한다. 회사 PC에서 다른 글꼴로 보이면 글꼴 이름을 Windows 표기('LG EI Text TTF Regular' 등)로 바꿔 다시 만든다.
+- 결과물은 회사 PC의 PowerPoint(Windows)에서 열리는 것을 기준으로 한다. 글꼴 포함은 윈도우 PowerPoint로 하므로(`embed_fonts_win.ps1`) 맥에서 만든 덱도 납품 전에 윈도우에서 한 번 저장한다.
 
 윈도우:
 - LibreOffice 없이 PowerPoint로 점검한다: `powershell -ExecutionPolicy Bypass -File scripts/qa_render_win.ps1 out.pptx qa_dir`.

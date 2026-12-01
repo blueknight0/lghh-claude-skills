@@ -6,7 +6,7 @@
 
 ```json
 {
-  "meta": { "title": "보고서명", "subject": "부제", "foot": "바닥글(기본: title)", "font": "LG EI Text TTF",
+  "meta": { "title": "보고서명", "subject": "부제", "foot": "바닥글(기본: title)", "font": "NanumSquare Neo Regular", "fontBold": "NanumSquare Neo ExtraBold",
             "footer": true, "pageNo": true, "imgDir": "img" },
   "slides": [
     { "layout": "title", "section": "표지", "title": "보고서명", "sub": "부제", "date": "2026년 12월" },
@@ -107,4 +107,5 @@
 - 표 행은 글이 많으면 PowerPoint가 늘린다. `h`로 높이를 주어도 넘칠 수 있으니 렌더링해서 아래 블록과 겹치는지 본다(`qa_render_win.ps1`의 `over`는 글상자만 잡고 표는 못 잡음).
 - 빈 글자 조각과 음수 크기는 파일을 깨뜨린다. 엔진이 빈 조각을 공백으로 바꾸고 음수 크기는 오류로 멈춘다.
 - 한국어는 `lang: ko-KR`가 있어야 단어 단위로 줄바꿈된다. 엔진이 모든 글에 넣는다.
-- 글꼴이 없는 PC에서는 대체 글꼴로 줄 수가 달라진다. 받는 사람 PC를 모르면 `meta.font: "Malgun Gothic"`이 안전하다.
+- 글꼴이 없는 PC에서는 대체 글꼴로 줄 수가 달라진다. 납품 전에 `scripts/embed_fonts_win.ps1 out.pptx`로 글꼴을 파일에 포함한다.
+- `meta.font`의 굵기마다 family가 따로 등록된 글꼴이면 `meta.fontBold`에 굵은 family를 주어 굵은 글자를 그 글꼴로 바꾼다(나눔스퀘어 네오는 자동).

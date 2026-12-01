@@ -71,7 +71,7 @@ cp -R lghh-claude-skills/lghh-report-style lghh-claude-skills/strategy-pptx-for-
 
 - lghh-report-style: Node.js, 작업 폴더에 `npm install pptxgenjs@3.12.0`. 검증에는 파이썬 `defusedxml`·`lxml`
 - strategy-pptx-for-lghh: `pip install -r strategy-pptx-for-lghh/requirements.txt`(python-pptx, pdfminer.six, opendataloader-pdf)
-- 글꼴: LG EI Text(LG 브랜드 자료). 없으면 대체 글꼴로 표시되므로 받는 사람 PC를 모르면 `meta.font`를 `Malgun Gothic`으로
+- 글꼴: 나눔스퀘어 네오([네이버 한글 글꼴](https://hangeul.naver.com/fonts/search?f=nanum)의 `nanum-square-neo.zip`, OFL). 설치 뒤 PowerPoint를 다시 열고, 납품 전 `scripts/embed_fonts_win.ps1 out.pptx`로 글꼴을 파일에 포함
 
 ## 쓰는 법
 

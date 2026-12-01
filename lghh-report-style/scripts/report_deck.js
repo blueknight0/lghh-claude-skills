@@ -9,6 +9,7 @@
  *   - spec.json: { "meta": {...}, "slides": [ ... ] }
  *   - 폴더: 안의 *.json을 이름순으로 이어 붙인다. meta는 폴더의 meta.json(없으면 기본값)
  *   - PPTX_SKILL_DIR(또는 PPTX_SKILL)에 pptx 스킬 폴더를 주면 apply_theme.js로 테마 이름·글꼴도 맞춘다(선택)
+ *   - 기본 글꼴은 나눔스퀘어 네오. 받는 PC에 글꼴이 없을 수 있으면 scripts/embed_fonts_win.ps1로 글꼴을 파일에 포함한다
  * 모듈: const { build } = require('report_deck.js'); await build(spec, 'out.pptx', { baseDir })
  *
  * 블록 종류와 키는 references/report_deck.md에 있다.
@@ -19,13 +20,16 @@ const path = require('path');
 const pptxgen = require('pptxgenjs');
 
 const KO = 'ko-KR';
+// 기본 글꼴: 나눔스퀘어 네오(네이버, OFL). 굵기마다 family가 따로 등록돼 있어 굵은 글자는 Bold family로 바꿔 쓴다
+const DEFAULT_FONT = 'NanumSquare Neo Regular';
+const BOLD_PAIR = { 'NanumSquare Neo Regular': 'NanumSquare Neo ExtraBold', 'NanumSquare Neo Light': 'NanumSquare Neo Bold' };
 const P = {
   red: 'A50034', ink: '1A1A1A', sub: '5C5C5C', mute: '7A7A7A', beige: 'F4EFE6', gold: 'C8A964',
   pink: 'F3DCE3', goldLight: 'F1E7CF', line: 'BFBFBF', grid: 'E0E0E0', gray: 'D9D9D9', white: 'FFFFFF',
   est: 'C00000', meFill: 'FFF4D6', meCell: 'FFFBEF',
 };
 const THEME = {
-  name: 'LGHH Report', headFontFace: 'LG EI Text TTF', bodyFontFace: 'LG EI Text TTF',
+  name: 'LGHH Report', headFontFace: 'NanumSquare Neo ExtraBold', bodyFontFace: 'NanumSquare Neo Regular',
   colors: { dk1: P.ink, lt1: P.white, dk2: P.sub, lt2: P.beige, accent1: P.red, accent2: P.mute, accent3: P.gold,
     accent4: 'D4A1B5', accent5: P.grid, accent6: P.pink, hlink: P.red, folHlink: P.mute },
 };
@@ -72,8 +76,14 @@ function paras(arr, base, o) {
   return runs;
 }
 
-/** 크기 검사(음수·NaN이면 파일이 깨지므로 미리 막는다)와 한국어 줄바꿈(lang) 주입 */
-function guard(s) {
+/** 굵은 글자를 굵은 글꼴(별도 family)로 바꾼다. 굵은 굵기가 따로 등록된 글꼴(나눔스퀘어 네오 등)에서 가짜 굵게를 피한다 */
+function boldFace(o, bold) {
+  if (bold && o && o.bold) { o.fontFace = bold; o.bold = false; }
+  return o;
+}
+
+/** 크기 검사(음수·NaN이면 파일이 깨지므로 미리 막는다), 한국어 줄바꿈(lang) 주입, 굵은 글꼴 치환 */
+function guard(s, bold) {
   ['addShape', 'addText', 'addImage', 'addTable', 'addChart'].forEach((fn) => {
     const orig = s[fn].bind(s);
     s[fn] = function (p, q, r) {
@@ -82,13 +92,13 @@ function guard(s) {
         throw new Error(`${fn}: 잘못된 크기 ${JSON.stringify({ x: o.x, y: o.y, w: o.w, h: o.h, name: o.objectName })}`);
       }
       if (fn === 'addText') {
-        if (Array.isArray(p)) p.forEach((x) => { x.options = Object.assign({ lang: KO }, x.options || {}); });
-        return orig(p, Object.assign({ lang: KO }, q || {}));
+        if (Array.isArray(p)) p.forEach((x) => { x.options = boldFace(Object.assign({ lang: KO }, x.options || {}), bold); });
+        return orig(p, boldFace(Object.assign({ lang: KO }, q || {}), bold));
       }
       if (fn === 'addTable') {
         p.forEach((row) => row.forEach((c) => {
-          c.options = Object.assign({ lang: KO }, c.options || {});
-          if (Array.isArray(c.text)) c.text.forEach((x) => { x.options = Object.assign({ lang: KO }, x.options || {}); });
+          c.options = boldFace(Object.assign({ lang: KO }, c.options || {}), bold);
+          if (Array.isArray(c.text)) c.text.forEach((x) => { x.options = boldFace(Object.assign({ lang: KO }, x.options || {}), bold); });
         }));
         return orig(p, Object.assign({ lang: KO }, q || {}));
       }
@@ -117,11 +127,13 @@ function imageDims(file) {
 
 function build(spec, outFile, opts) {
   const o = opts || {};
-  const meta = Object.assign({ title: '', subject: '', foot: null, font: 'LG EI Text TTF', footer: true, pageNo: true, imgDir: null }, spec.meta || {});
+  const meta = Object.assign({ title: '', subject: '', foot: null, font: DEFAULT_FONT, fontBold: undefined, footer: true, pageNo: true, imgDir: null }, spec.meta || {});
   const base = o.baseDir || process.cwd();
   const imgPath = (f) => (path.isAbsolute(f) ? f : path.join(meta.imgDir ? path.resolve(base, meta.imgDir) : base, f));
   const FONT = meta.font;
-  THEME.headFontFace = FONT; THEME.bodyFontFace = FONT;
+  // 굵은 글꼴: meta.fontBold, 없으면 알려진 글꼴의 짝(나눔스퀘어 네오 Regular → ExtraBold), 그 밖은 가짜 굵게
+  const BOLD = meta.fontBold !== undefined ? meta.fontBold : (BOLD_PAIR[FONT] || null);
+  THEME.headFontFace = BOLD || FONT; THEME.bodyFontFace = FONT;
 
   const pres = new pptxgen();
   pres.layout = 'LAYOUT_WIDE';
@@ -133,11 +145,11 @@ function build(spec, outFile, opts) {
   const T = (s, text, x, y, w, h, op) => s.addText(text, Object.assign({ x, y, w, h, margin: 0, isTextBox: true, valign: 'middle', color: P.ink, fontFace: FONT }, op || {}));
 
   pres.defineSlideMaster({ title: 'TITLE', background: { color: P.red }, objects: [
-    { placeholder: { options: { name: 'title', type: 'title', x: 0.8, y: 2.5, w: 11.7, h: 1.2, fontFace: FONT, fontSize: 40, bold: true, color: P.white, align: 'left', valign: 'middle', margin: 0 }, text: '' } },
+    { placeholder: { options: boldFace({ name: 'title', type: 'title', x: 0.8, y: 2.5, w: 11.7, h: 1.2, fontFace: FONT, fontSize: 40, bold: true, color: P.white, align: 'left', valign: 'middle', margin: 0 }, BOLD), text: '' } },
     { placeholder: { options: { name: 'body', type: 'body', x: 0.8, y: 3.8, w: 11.7, h: 0.7, fontFace: FONT, fontSize: 18, color: P.white, align: 'left', valign: 'top', margin: 0 }, text: '' } }] });
   const master = { title: 'CONTENT', background: { color: P.white }, margin: [0.5, 0.5, 0.6, 0.5], objects: [
     { rect: { x: 0.45, y: 0.98, w: 12.43, h: 0.62, fill: { color: P.beige }, line: { type: 'none' } } },
-    { placeholder: { options: { name: 'title', type: 'title', x: 0.45, y: 0.42, w: 12.43, h: 0.5, fontFace: FONT, fontSize: 22, bold: true, color: P.ink, align: 'left', valign: 'middle', margin: 0 }, text: '' } },
+    { placeholder: { options: boldFace({ name: 'title', type: 'title', x: 0.45, y: 0.42, w: 12.43, h: 0.5, fontFace: FONT, fontSize: 22, bold: true, color: P.ink, align: 'left', valign: 'middle', margin: 0 }, BOLD), text: '' } },
     { placeholder: { options: { name: 'body', type: 'body', x: 0.6, y: 0.98, w: 12.13, h: 0.62, fontFace: FONT, fontSize: 12.5, color: P.ink, align: 'left', valign: 'middle', margin: 0 }, text: '' } }] };
   if (meta.footer) master.objects.push({ text: { text: meta.foot || meta.title, options: { x: 0.45, y: 7.1, w: 6, h: 0.24, fontFace: FONT, fontSize: 8.5, color: P.mute, margin: 0 } } });
   if (meta.pageNo) master.slideNumber = { x: 12.28, y: 7.1, w: 0.6, h: 0.24, fontFace: FONT, fontSize: 8.5, color: P.mute, align: 'right' };
@@ -412,13 +424,13 @@ function build(spec, outFile, opts) {
   (spec.slides || []).forEach((sl, idx) => {
     if (sl.section && sl.section !== curSec) { pres.addSection({ title: sl.section }); curSec = sl.section; }
     if (sl.layout === 'title') {
-      const s0 = guard(pres.addSlide({ masterName: 'TITLE', sectionTitle: curSec || undefined }));
+      const s0 = guard(pres.addSlide({ masterName: 'TITLE', sectionTitle: curSec || undefined }), BOLD);
       s0.addText(sl.title, { placeholder: 'title' });
       if (sl.sub) s0.addText(sl.sub, { placeholder: 'body' });
       if (sl.date) T(s0, sl.date, 0.8, 6.3, 8, 0.4, { fontSize: 14, color: P.white, objectName: 'Date' });
       return;
     }
-    const s = guard(pres.addSlide({ masterName: 'CONTENT', sectionTitle: curSec || undefined }));
+    const s = guard(pres.addSlide({ masterName: 'CONTENT', sectionTitle: curSec || undefined }), BOLD);
     const tag = sl.tag !== undefined ? sl.tag : sl.section;
     if (tag) T(s, tag, 0.45, 0.19, 9, 0.24, { fontSize: 10, bold: true, color: P.red, objectName: 'Section tag' });
     s.addText(sl.title, { placeholder: 'title' });

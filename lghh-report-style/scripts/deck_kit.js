@@ -3,7 +3,7 @@
  * deck_kit.js — 회사 보고서 양식(C-Beauty 리포트 양식) pptxgenjs 헬퍼
  *
  * 양식 출처: 2026-11 사내 보고 PPT(C-Beauty 리포트 양식)
- * 캔버스: LAYOUT_WIDE 13.333 x 7.5 in, 글꼴: LG EI Text TTF(LG 공식 서체, LG스마트체 기반). create(pres, { font })로 변경 가능
+ * 캔버스: LAYOUT_WIDE 13.333 x 7.5 in, 글꼴: 나눔스퀘어 네오(create(pres, { font })로 변경 가능)
  *
  * 사용법
  *   const pptxgen = require('pptxgenjs');
@@ -26,7 +26,7 @@ const { execSync } = require('child_process');
 const path = require('path');
 const fs = require('fs');
 
-const FONT_DEFAULT = 'LG EI Text TTF'; // 회사 R&I Division 보고 PPT와 같은 서체. 없는 PC에서는 PowerPoint가 대체 글꼴로 표시
+const FONT_DEFAULT = 'NanumSquare Neo Regular'; // 나눔스퀘어 네오(네이버, OFL). 굵은 글자 치환은 report_deck.js에만 있음
 let FONT = FONT_DEFAULT;
 
 const C = {
