@@ -17,7 +17,8 @@ This skill ships a Python engine with ~40 production-ready slide templates.
 You drive that engine; you don't draw shapes by hand.
 
 > **When to use this skill.** The default for LG생활건강 company PPT and HTML is the
-> `lghh-report-style` skill (C-Beauty report layout). Use this engine only when the
+> `lghh-report-style` skill (C-Beauty report layout); presentation and training decks
+> use `lghh-presentation-deck`. Use this engine only when the
 > user explicitly asks for a strategy deck in this style (전략장표, 컨설팅/맥킨지 스타일,
 > strategy-pptx) or names a strategy-frame template. If `lghh-report-style` is
 > installed, read its `references/tone.md` first and apply its wording rules here too.
