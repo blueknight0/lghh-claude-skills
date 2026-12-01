@@ -1,6 +1,6 @@
 ---
 name: strategy-pptx-for-lghh
-description: "Build LG생활건강(LG H&H) strategy decks (.pptx) from a brief. Picks a template per slide from a 40-template engine (executive summary, BCG matrix, KPI dashboard, charts, roadmap, gantt, org chart), applies LG H&H CI (LG Active Red, LG EI fonts), fills pages in the dense Korean executive style, and writes slide text in the LG H&H report style (건조한 개조식, '~임'·명사 종결, 마침표 생략, 비유·도치 금지) checked by a bundled text linter. When a PDF is the source, extracts its tables and figures with opendataloader-pdf before planning. Use whenever the user asks for a strategy deck, presentation, slides, PPT, PPTX or PowerPoint, 전략 보고서, 사업 리뷰 데크, 킥오프 데크, 임원·사장단·이사회 보고, 분기 리뷰, BU 리뷰, even without naming LG생활건강. Trigger especially for 화장품·뷰티·HDB·음료 사업 리뷰, 신제품 런칭, 브랜드 리뉴얼(더후·숨37·오휘·빌리프·CNP 등), 마케팅·MD 제안서, R&D 성과 보고, 글로벌·채널 전략, and requests like BCG 매트릭스로 브랜드 비교, KPI 대시보드 슬라이드, 12주 런칭 로드맵, executive summary 한 장. Prefer this over hand-written python-pptx."
+description: "Build LG생활건강(LG H&H) strategy-consulting decks (.pptx) with a 40-template engine (executive summary, BCG matrix, issue tree, Harvey-ball comparison, KPI dashboard, roadmap, gantt, org chart), LG H&H CI (LG Active Red, LG EI fonts) and a bundled Korean report-style text linter; extracts PDF tables with opendataloader-pdf. Use ONLY when the user explicitly asks for this style or engine: '전략장표', '전략 장표', '전략장표 스킬', '컨설팅 스타일', '맥킨지 스타일', 'strategy-pptx', '템플릿 엔진으로', or names a strategy-frame template (BCG 매트릭스, 이슈 트리, 하비볼 비교표, 간트 로드맵) as the slide type. Do NOT use for ordinary company report PPT, 장표, 보고서, HTML or summary requests: those default to the lghh-report-style skill (C-Beauty 리포트 양식). Even when this skill is used, follow lghh-report-style for wording, titles and source notes."
 license: MIT (engine © 2026 AX Labs / Seungpil Lee; LG H&H rebrand applied for internal use)
 ---
 
@@ -15,6 +15,12 @@ document.
 
 This skill ships a Python engine with ~40 production-ready slide templates.
 You drive that engine; you don't draw shapes by hand.
+
+> **When to use this skill.** The default for LG생활건강 company PPT and HTML is the
+> `lghh-report-style` skill (C-Beauty report layout). Use this engine only when the
+> user explicitly asks for a strategy deck in this style (전략장표, 컨설팅/맥킨지 스타일,
+> strategy-pptx) or names a strategy-frame template. If `lghh-report-style` is
+> installed, read its `references/tone.md` first and apply its wording rules here too.
 
 ## LG H&H design system (what "looks like LG생활건강" means)
 
