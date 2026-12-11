@@ -244,6 +244,8 @@ function build(spec, outFile, opts) {
       if (b.valAxis) op.valGridLine = { color: P.grid, size: 0.5 };
       ['valMax:valAxisMaxVal', 'valMin:valAxisMinVal', 'gap:barGapWidthPct', 'overlap:barOverlapPct'].forEach((m) => { const [k, v] = m.split(':'); if (b[k] !== undefined) op[v] = b[k]; });
       if (b.lc) op.dataLabelColor = col(b.lc);
+      if (b.catLow) op.catAxisLabelPos = 'low'; // 음수 막대가 있을 때 항목 이름을 축 왼쪽 끝에 둠
+      if (b.op) Object.assign(op, b.op); // pptxgenjs 차트 옵션을 그대로 덧붙임
       withLabel(s, b);
       s.addChart(TYPES[b.kind], data, op);
       if (b.note) T(s, rt(b.note, { fontSize: b.noteFs || 8, color: P.mute }), b.x, b.y + b.h + 0.02, b.w, b.noteH || 0.3, { valign: 'top', objectName: 'Chart note' });
@@ -275,7 +277,7 @@ function build(spec, outFile, opts) {
       withLabel(s, b);
       T(s, paras(b.text, { fontSize: b.fs || 11, color: b.gray ? P.mute : P.ink, bold: !!b.boldAll }), b.x, b.y, b.w, b.h, { valign: b.valign || 'top', objectName: b.name || 'Text' });
     },
-    /** 시사점 상자: title(라벨), items. 라벨 예: 시사점, 주요 변화, 읽는 법, Key Action Plan, 구분 기준 */
+    /** 시사점 상자: title(라벨), items. 라벨 예: 시사점, 주요 변화, 참고 사항, 인사이트, 요약, Key Action Plan, 구분 기준('읽는 법'은 쓰지 않음) */
     imp(s, b) {
       const lw = b.lw || 0.95;
       box(s, b.x, b.y, b.w, b.h, P.beige, 'Implication box');
