@@ -12,7 +12,7 @@
  * 모듈: const { build } = require('report_deck.js'); await build(spec, 'out.pptx', { baseDir })
  *
  * 블록 종류와 키는 references/report_deck.md에 있다.
- * 문구 표기: **굵게 강조색**, ^^추정(붉은색)^^. 표 칸 앞 표지 {hi} {lo} {t1} {t2} {t3} {b} {ok} {mx} {ng} {ig} {na} {k1}~{k4}
+ * 문구 표기: **굵게 강조색**, ^^추정(붉은색)^^, 줄 앞 '└ '는 녹색 참고 설명. 표 칸 앞 표지 {hi} {lo} {t1} {t2} {t3} {b} {ok} {mx} {ng} {ig} {na} {k1}~{k4}
  */
 const fs = require('fs');
 const path = require('path');
@@ -25,7 +25,7 @@ const BOLD_PAIR = { 'NanumSquare Neo Regular': 'NanumSquare Neo ExtraBold', 'Nan
 const P = {
   red: 'A50034', ink: '1A1A1A', sub: '5C5C5C', mute: '7A7A7A', beige: 'F4EFE6', gold: 'C8A964',
   pink: 'F3DCE3', goldLight: 'F1E7CF', line: 'BFBFBF', grid: 'E0E0E0', gray: 'D9D9D9', white: 'FFFFFF',
-  est: 'C00000', meFill: 'FFF4D6', meCell: 'FFFBEF',
+  est: 'C00000', note: '1E7A3C', meFill: 'FFF4D6', meCell: 'FFFBEF',
 };
 const THEME = {
   name: 'LGHH Report', headFontFace: 'NanumSquare Neo ExtraBold', bodyFontFace: 'NanumSquare Neo Regular',
@@ -45,8 +45,25 @@ const PAL = { r: P.red, k: P.ink, g: P.mute, y: P.gold, p: 'D4A1B5', l: P.line, 
 const col = (c) => PAL[c] || c;
 const ALIGN = { l: 'left', c: 'center', r: 'right' };
 
-/** '**강조**', '^^추정^^' 표기를 글자 조각 배열로. em=null이면 강조 구간을 굵게만 한다 */
+/** 참고 설명 줄('└ '로 시작): 녹색, 굵게 없음, 본문보다 1.5pt 작게(8pt 이상) */
+const isNote = (ln) => /^\s*└/.test(String(ln));
+function noteRun(ln, base) {
+  const fs = base && base.fontSize ? Math.max(8, base.fontSize - 1.5) : 8.5;
+  return [{ text: String(ln).trim(), options: Object.assign({ lang: KO }, base || {}, { color: P.note, bold: false, fontSize: fs }) }];
+}
+/** '**강조**', '^^추정^^' 표기를 글자 조각 배열로. em=null이면 강조 구간을 굵게만 한다. '\n└ 설명' 줄은 녹색 참고 설명으로 바꾼다 */
 function rt(str, base, em) {
+  const whole = String(str == null ? '' : str);
+  if (/(^|\n)\s*└/.test(whole)) {
+    const res = [];
+    const ls = whole.split('\n');
+    ls.forEach((ln, i) => {
+      const rs = isNote(ln) ? noteRun(ln, base) : rt(ln, base, em);
+      if (i < ls.length - 1) rs[rs.length - 1].options.breakLine = true;
+      rs.forEach((r) => res.push(r));
+    });
+    return res;
+  }
   const out = [];
   String(str == null ? '' : str).split('**').forEach((p, i) => {
     if (p === '') return;
@@ -67,7 +84,7 @@ function paras(arr, base, o) {
   const runs = [];
   list.forEach((ln, i) => {
     const rs = rt(ln, base, opt.em);
-    if (opt.bullet) rs[0].options.bullet = { indent: opt.indent || 10 };
+    if (opt.bullet && !isNote(ln)) rs[0].options.bullet = { indent: opt.indent || 10 };
     if (opt.space !== undefined) rs[0].options.paraSpaceAfter = opt.space;
     rs[rs.length - 1].options.breakLine = i < list.length - 1;
     rs.forEach((r) => runs.push(r));

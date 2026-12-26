@@ -42,6 +42,7 @@ const C = {
   grid: 'E0E0E0',     // 차트 격자, 이미지 테두리
   gray: 'D9D9D9',     // 보조 막대·비활성
   white: 'FFFFFF',
+  note: '1E7A3C',     // 참고 설명 줄('└ '로 시작)
 };
 
 const S = {
@@ -94,10 +95,13 @@ function paragraphs(lines, base, opt) {
   const arr = Array.isArray(lines) ? lines : String(lines).split('\n');
   const out = [];
   arr.forEach((line, i) => {
-    const runs = rich(line, base);
+    const isNote = /^\s*└/.test(String(line));
+    const runs = isNote
+      ? [{ text: String(line).trim(), options: { ...base, color: C.note, bold: false, fontSize: base && base.fontSize ? Math.max(8, base.fontSize - 1.5) : 8.5 } }]
+      : rich(line, base);
     runs.forEach((r, j) => {
       const ro = { ...r.options };
-      if (o.bullet) ro.bullet = { indent: o.bulletIndent || 10 };
+      if (o.bullet && !isNote) ro.bullet = { indent: o.bulletIndent || 10 };
       if (o.paraSpaceAfter) ro.paraSpaceAfter = o.paraSpaceAfter;
       if (j === runs.length - 1 && i < arr.length - 1) ro.breakLine = true;
       out.push({ text: r.text, options: ro });
