@@ -2,7 +2,8 @@
 /**
  * deck_kit.js — 회사 보고서 양식(고밀도 리포트 양식) pptxgenjs 헬퍼
  *
- * 캔버스: LAYOUT_WIDE 13.333 x 7.5 in, 글꼴: 나눔스퀘어 네오(create(pres, { font })로 변경 가능)
+ * 캔버스: A4 가로 11.693 x 8.268 in(기본). 좌표는 13.333 x 7.5 설계 좌표로 쓰고 canvas.js가 환산한다. create(pres, { canvas: 'wide' })면 16:9.
+ * 글꼴: 나눔스퀘어 네오(create(pres, { font })로 변경 가능)
  *
  * 사용법
  *   const pptxgen = require('pptxgenjs');
@@ -133,7 +134,7 @@ function create(pres, cfg) {
   const dims = Object.assign({}, conf.imgDims || {});
   const RECT = pres.shapes.RECTANGLE;
 
-  pres.layout = 'LAYOUT_WIDE';
+  const canvasInfo = require('./canvas.js').install(pres, conf.canvas); // 기본 A4 가로, { canvas: 'wide' }면 16:9
   pres.theme = { headFontFace: FONT, bodyFontFace: FONT };
   if (conf.title) pres.title = conf.title;
 
@@ -349,7 +350,7 @@ function create(pres, cfg) {
     s.addChart(type, data, Object.assign(base, op.extra || {}));
   }
 
-  return { pres, C, S, G, FONT, rich, paragraphs, cover, slide, lead, label, table, stat, implication, source, note, image, steps, chart, RECT };
+  return { pres, C, S, G, FONT, canvas: canvasInfo, rich, paragraphs, cover, slide, lead, label, table, stat, implication, source, note, image, steps, chart, RECT };
 }
 
 module.exports = { create, THEME, C, S, G, FONT, rich, paragraphs };

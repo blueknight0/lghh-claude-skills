@@ -47,7 +47,8 @@ try {
   foreach ($sl in $pres.Slides) {
     foreach ($sh in $sl.Shapes) { Test-Shape $sl $sh $slideH $slideW }
     $png = Join-Path $outPath ("slide-{0:D2}.png" -f $sl.SlideIndex)
-    $sl.Export($png, "PNG", $w, $h)
+    $eh = [int][math]::Round($w * $slideH / $slideW)  # height follows the slide aspect (A4 landscape or 16:9)
+    $sl.Export($png, "PNG", $w, $eh)
     $result.images += $png
   }
   $pres.Close()

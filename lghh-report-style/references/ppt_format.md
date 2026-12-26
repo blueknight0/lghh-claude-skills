@@ -6,8 +6,8 @@
 
 | 항목 | 값 |
 |---|---|
-| 캔버스 | LAYOUT_WIDE 13.333 × 7.5 |
-| 좌우 여백 | 좌 0.45, 본문 폭 12.43(오른쪽 끝 12.88) |
+| 캔버스 | A4 가로 11.693 × 8.268(기본). 아래 좌표는 모두 13.333 × 7.5 설계 좌표이며 `scripts/canvas.js`가 가로 0.877배, 세로 1.102배로 환산한다(이미지와 정원은 비율 유지, 글자 크기는 그대로). 16:9는 `meta.canvas: "wide"` |
+| 좌우 여백 | 설계 좌표로 좌 0.45, 본문 폭 12.43(오른쪽 끝 12.88). A4 실제 값은 좌 0.39, 본문 폭 10.90 |
 | 글꼴 | 나눔스퀘어 네오: 본문 `NanumSquare Neo Regular`, 굵은 글자 `NanumSquare Neo ExtraBold`(report_deck.js 기본값, `meta.font`·`meta.fontBold`로 변경) |
 | 테마 색 | dk1 `1A1A1A`, lt1 `FFFFFF`, dk2 `5C5C5C`, lt2 `F4EFE6`, accent1 `A50034`, accent2 `7A7A7A`, accent3 `C8A964`, accent4 `D4A1B5`, accent5 `E0E0E0`, accent6 `F3DCE3` |
 

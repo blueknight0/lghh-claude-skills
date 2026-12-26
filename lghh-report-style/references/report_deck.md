@@ -7,7 +7,7 @@
 ```json
 {
   "meta": { "title": "보고서명", "subject": "부제", "foot": "바닥글(기본: title)", "font": "NanumSquare Neo Regular", "fontBold": "NanumSquare Neo ExtraBold",
-            "footer": true, "pageNo": true, "imgDir": "img" },
+            "footer": true, "pageNo": true, "imgDir": "img", "canvas": "a4" },
   "slides": [
     { "layout": "title", "section": "표지", "title": "보고서명", "sub": "부제", "date": "2026년 12월" },
     { "section": "1. 현황", "tag": "1. 현황", "title": "쪽 제목", "head": "핵심 문장(2줄 이내)",
@@ -19,6 +19,7 @@
 
 - `section`이 바뀌면 PowerPoint 구역이 새로 생기고, `tag`가 없으면 `section`이 섹션 태그가 된다.
 - `head`와 `source`는 문자열 또는 줄 배열이다. `source`가 2줄이면 위치를 조금 올린다.
+- `meta.canvas`: 기본 `"a4"`(A4 가로 11.693 × 8.268). 블록 좌표는 13.333 × 7.5 설계 좌표로 쓰고 엔진이 환산한다. `"wide"`면 16:9 그대로.
 - 폴더로 줄 때는 `meta.json` + `d01.json`, `d02.json` …(각 파일은 쪽 배열)을 이름순으로 잇는다.
 - 1쪽짜리 요약처럼 바닥글·쪽 번호가 필요 없으면 `"footer": false, "pageNo": false`.
 
@@ -33,7 +34,7 @@
 | 본문 끝 | 6.72 |
 | 자료·주 | y 6.8(1줄), 6.76(2줄) |
 | 바닥글·쪽 번호 | y 7.1 |
-| 가로 | x 0.45, 전체 폭 12.43. 2단은 왼쪽 6.0~8.6, 간격 0.2~0.25, 오른쪽은 나머지 |
+| 가로 | (13.333 × 7.5 설계 좌표, 엔진이 A4 가로로 환산) x 0.45, 전체 폭 12.43. 2단은 왼쪽 6.0~8.6, 간격 0.2~0.25, 오른쪽은 나머지 |
 
 ## 3. 블록
 

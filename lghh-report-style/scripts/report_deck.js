@@ -126,7 +126,7 @@ function imageDims(file) {
 
 function build(spec, outFile, opts) {
   const o = opts || {};
-  const meta = Object.assign({ title: '', subject: '', foot: null, font: DEFAULT_FONT, fontBold: undefined, footer: true, pageNo: true, imgDir: null }, spec.meta || {});
+  const meta = Object.assign({ title: '', subject: '', foot: null, font: DEFAULT_FONT, fontBold: undefined, footer: true, pageNo: true, imgDir: null, canvas: 'a4' }, spec.meta || {});
   const base = o.baseDir || process.cwd();
   const imgPath = (f) => (path.isAbsolute(f) ? f : path.join(meta.imgDir ? path.resolve(base, meta.imgDir) : base, f));
   const FONT = meta.font;
@@ -135,7 +135,7 @@ function build(spec, outFile, opts) {
   THEME.headFontFace = BOLD || FONT; THEME.bodyFontFace = FONT;
 
   const pres = new pptxgen();
-  pres.layout = 'LAYOUT_WIDE';
+  require('./canvas.js').install(pres, meta.canvas); // 기본 A4 가로, meta.canvas 'wide'면 16:9
   pres.theme = { headFontFace: FONT, bodyFontFace: FONT };
   pres.title = meta.title; pres.subject = meta.subject;
   const RECT = pres.shapes.RECTANGLE;
